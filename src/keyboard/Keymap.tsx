@@ -8,7 +8,7 @@ import {
   LayoutZoom,
   PhysicalLayout as PhysicalLayoutComp,
 } from "./PhysicalLayout";
-import { HidUsageLabel } from "./HidUsageLabel";
+import { bindingLabel } from "./bindingLabel";
 
 type BehaviorMap = Record<number, GetBehaviorDetailsResponse>;
 
@@ -35,6 +35,8 @@ export const Keymap = ({
     return <></>;
   }
 
+  const layerRefs = keymap.layers.map((l) => ({ id: l.id, name: l.name }));
+
   const positions = layout.keys.map((k, i) => {
     if (i >= keymap.layers[selectedLayerIndex].bindings.length) {
       return {
@@ -48,11 +50,13 @@ export const Keymap = ({
       };
     }
 
+    const binding = keymap.layers[selectedLayerIndex].bindings[i];
+    const behavior = behaviors[binding.behaviorId];
+    const { header, label } = bindingLabel(binding, behavior, layerRefs);
+
     return {
       id: `${keymap.layers[selectedLayerIndex].id}-${i}`,
-      header:
-        behaviors[keymap.layers[selectedLayerIndex].bindings[i].behaviorId]
-          ?.displayName || "Unknown",
+      header: header ?? (behavior?.displayName || "Unknown"),
       x: k.x / 100.0,
       y: k.y / 100.0,
       width: k.width / 100,
@@ -61,9 +65,18 @@ export const Keymap = ({
       rx: (k.rx || 0) / 100.0,
       ry: (k.ry || 0) / 100.0,
       children: (
-        <HidUsageLabel
-          hid_usage={keymap.layers[selectedLayerIndex].bindings[i].param1}
-        />
+        <span
+          title={label}
+          className={`block px-0.5 text-center leading-tight break-words ${
+            label.length > 6
+              ? "text-[0.6rem]"
+              : label.length > 3
+                ? "text-xs"
+                : ""
+          }`}
+        >
+          {label}
+        </span>
       ),
     };
   });
