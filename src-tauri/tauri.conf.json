@@ -6,10 +6,10 @@
     "devUrl": "http://localhost:5173",
     "frontendDist": "../dist/"
   },
-  "productName": "ZMK Studio",
+  "productName": "ZMK Studio Fork",
   "mainBinaryName": "zmk-studio",
   "version": "0.3.1",
-  "identifier": "dev.zmk.studio",
+  "identifier": "dev.armand1m.zmk-studio",
   "bundle": {
     "active": true,
     "category": "Productivity",

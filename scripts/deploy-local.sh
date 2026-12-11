@@ -14,7 +14,7 @@ HTTPS_PORT=8445
 
 npm run build
 mkdir -p "$WWW"
-rsync -a --delete dist/ "$WWW/"
+rsync -a --delete --exclude downloads/ dist/ "$WWW/"
 
 if [ ! -f "$PLIST" ]; then
   cat > "$PLIST" <<PLIST
